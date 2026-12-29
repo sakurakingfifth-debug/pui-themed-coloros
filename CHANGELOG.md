@@ -1,3 +1,33 @@
+## 17.0.2.335
+
+**CN:**
+
+1、字幕 磁贴覆盖PUI Themed风格图标。
+
+2、速览APP的设置、顶栏、卡片详情、小布建议的图标覆盖PUI Themed 风格图标。
+
+3、天气APP的图标覆盖PUI Themed 风格图标。
+
+4、心力球APP的图标覆盖PUI Themed 风格图标。
+
+5、智慧生活APP的图标覆盖PUI Themed 风格图标。
+
+6、补全隐私安全的PUI Themed 风格图标。
+
+**EN:**
+
+1. The Captions tile now uses PUI Themed-style icons.
+
+2. Quick Glance now uses PUI Themed-style icons in Settings, the top bar, card details, and Breeno Suggestions.
+
+3. The Weather app now uses PUI Themed-style icons.
+
+4. The OPPO AI Pin app now uses PUI Themed-style icons.
+
+5. The Smart Life app now uses PUI Themed-style icons.
+
+6. Completed the PUI Themed-style icons for Privacy and security.
+
 ## 17.0.2.324
 
 **CN:**
