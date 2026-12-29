@@ -1,7 +1,7 @@
 id=PUIThemeCustomized
 name=PUI Theme For ColorOS 17
-version=17.0.2.325
-versionCode=1702325
+version=17.0.2.326
+versionCode=1702326
 author=天伞桜&PanL
 description=Customized Themed For PUI ColorOS 17.
 updateJson=https://raw.githubusercontent.com/sakurakingfifth-debug/pui-themed-coloros/main/update.json
