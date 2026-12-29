@@ -413,3 +413,50 @@ window.I18N["ja"] = {
   };
   for (const k in add) Object.assign(window.I18N[k], add[k]);
 })();
+
+/* 追加：Meta 叠加层下的壁纸状态文案（壁纸内容一致即视为生效） */
+(function () {
+  const add = {
+    "zh-CN": {
+      vBindMeta: "被 Meta 叠加层遮盖，由叠加层生效",
+      vBindCopy: "内容一致（inode 不同）",
+      wallB: "系统壁纸文件与主题源文件内容不一致，挂载可能失败，查看日志"
+    },
+    "zh-TW": {
+      vBindMeta: "被 Meta 疊加層遮蓋，由疊加層生效",
+      vBindCopy: "內容一致（inode 不同）",
+      wallB: "系統桌布檔案與主題來源檔案內容不一致，掛載可能失敗，請查看記錄"
+    },
+    "zh-HK": {
+      vBindMeta: "被 Meta 疊加層遮蓋，由疊加層生效",
+      vBindCopy: "內容一致（inode 不同）",
+      wallB: "系統桌布檔案與主題來源檔案內容不一致，掛載可能失敗，請查看日誌"
+    },
+    "yue-CN": {
+      vBindMeta: "被 Meta 疊加層遮蓋，由疊加層生效",
+      vBindCopy: "內容一致（inode 唔同）",
+      wallB: "系統壁紙檔案同主題來源檔案內容唔一致，掛載可能失敗，睇下日誌"
+    },
+    "yue-HK": {
+      vBindMeta: "被 Meta 疊加層遮蓋，由疊加層生效",
+      vBindCopy: "內容一致（inode 唔同）",
+      wallB: "系統桌布檔案同主題來源檔案內容唔一致，掛載可能失敗，睇下日誌"
+    },
+    "en": {
+      vBindMeta: "shadowed by the Meta overlay; active through the overlay",
+      vBindCopy: "content matches (different inode)",
+      wallB: "The system wallpaper differs from the theme source. The mount may have failed; check the log."
+    },
+    "ru": {
+      vBindMeta: "перекрыто оверлеем Meta; работает через оверлей",
+      vBindCopy: "содержимое совпадает (inode отличается)",
+      wallB: "Системные обои отличаются от исходного файла темы. Монтирование могло не сработать — смотрите журнал."
+    },
+    "ja": {
+      vBindMeta: "Meta オーバーレイに隠れ、オーバーレイ経由で有効",
+      vBindCopy: "内容は一致（inode は異なる）",
+      wallB: "システムの壁紙がテーマの元ファイルと一致しません。マウントに失敗した可能性があります。ログを確認してください。"
+    }
+  };
+  for (const k in add) Object.assign(window.I18N[k], add[k]);
+})();
