@@ -15,6 +15,10 @@ while [ "$(getprop sys.boot_completed)" != "1" ] && [ "$i" -lt 150 ]; do
     i=$((i + 1))
 done
 
+# 速览「应用建议」快应用卡片长按菜单的「不再推荐」图标补丁：
+# 图标是卡片 index.js 内嵌的 base64 PNG（RRO 覆盖不到），在用户打开速览前替换并清掉 JS 缓存。
+sh "$MODDIR/apptip_icons.sh"
+
 # 等桌面把图标加载完，再补写
 sleep 15
 sh "$MODDIR/moe_icons.sh"
@@ -24,5 +28,9 @@ while true; do
     if ! sh "$MODDIR/moe_icons.sh" --check; then
         echo "图标被系统覆盖，重新写入 $(date '+%F %T')" >> "$LOG"
         sh "$MODDIR/moe_icons.sh"
+    fi
+    if ! sh "$MODDIR/apptip_icons.sh" --check; then
+        echo "应用建议卡片被更新，重新写入「不再推荐」图标 $(date '+%F %T')" >> "$LOG"
+        sh "$MODDIR/apptip_icons.sh"
     fi
 done

@@ -42,6 +42,9 @@ if [ -d "$SRC" ]; then
     done
 fi
 
-# 3) 壁纸挂载与缓存
+# 3) 还原速览「应用建议」快应用卡片里的「不再推荐」图标（base64 换回原来的圆圈减号）
+[ -f "${0%/*}/apptip_icons.sh" ] && sh "${0%/*}/apptip_icons.sh" --uninstall
+
+# 4) 壁纸挂载与缓存
 umount /my_product/decouping_wallpaper/common/wallpaper_group/00_ColorOS15/ColorOS1506.mp4 2>/dev/null
 rm -rf /data/adb/pui_theme
