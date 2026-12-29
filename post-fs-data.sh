@@ -43,6 +43,25 @@ do_wallpaper() {
         return
     fi
 
+    # Hybrid Mount 会把模块 my_product 目录叠加到 /my_product，并记录自己持有的挂载。
+    # 如果这里再对叠加层里的壁纸文件做 bind，就会形成 Hybrid Mount 的 foreign descendant：
+    # 软重启时它无法清理并重建 /my_product 的叠加层（新模块文件不会生效）。
+    # 所以只要系统可见壁纸内容已经与源文件一致，就说明管理器已经提供了壁纸，不再 bind。
+    if [ -f "$DST" ]; then
+        SAME=0
+        if command -v cmp >/dev/null 2>&1; then
+            cmp -s "$COPY" "$DST" 2>/dev/null && SAME=1
+        else
+            H1=$(sha256sum "$COPY" 2>/dev/null | cut -d' ' -f1)
+            H2=$(sha256sum "$DST" 2>/dev/null | cut -d' ' -f1)
+            [ -n "$H1" ] && [ "$H1" = "$H2" ] && SAME=1
+        fi
+        if [ "$SAME" = "1" ]; then
+            echo "管理器叠加层已提供相同壁纸，跳过 bind" >> "$LOG"
+            return
+        fi
+    fi
+
     if mount --bind "$COPY" "$DST"; then
         echo "挂载成功: $DST (源 $COPY)" >> "$LOG"
     else
